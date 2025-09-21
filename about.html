@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos - Perfectus Web & Design</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; line-height: 1.6; color: #0D3B66; background-color: #fff; overflow-x: hidden; }
+
+    /* Header */
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background-color: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+    header img { height: 50px; }
+    nav ul { list-style: none; display: flex; gap: 25px; }
+    nav a { text-decoration: none; color: #0D3B66; font-weight: 500; font-size: 1em; transition: color 0.3s, transform 0.2s; }
+    nav a:hover { color: #FF6B35; transform: translateY(-2px); }
+    nav a.active { color: #FF6B35; border-bottom: 2px solid #FF6B35; padding-bottom: 2px; }
+    .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; margin-left: auto; }
+    .hamburger span { width: 28px; height: 3px; background-color: #0D3B66; border-radius: 2px; transition: all 0.3s; }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Hero */
+    .about-hero { text-align: center; padding: 120px 20px; background: linear-gradient(135deg, #0D3B66, #00FFAA); color: #fff; }
+    .about-hero h1 { font-size: 2.8em; margin-bottom: 20px; }
+    .about-hero p { font-size: 1.2em; max-width: 800px; margin: 0 auto; }
+
+    /* Section détails */
+    .about-details { display: flex; flex-wrap: wrap; gap: 30px; padding: 60px 20px; justify-content: center; text-align: center; }
+    .detail { background-color: #fff; padding: 40px 30px; border-radius: 15px; width: 300px; box-shadow: 0 6px 15px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s; opacity: 0; }
+    .detail i { font-size: 2.5em; color: #FF6B35; margin-bottom: 20px; }
+    .detail h2 { color: #0D3B66; margin-bottom: 15px; }
+    .detail p { font-size: 1em; color: #333; }
+    .detail:hover { transform: translateY(-8px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+
+    /* Animation slide-in */
+    .slide-in-left { transform: translateX(-100px); }
+    .slide-in-bottom { transform: translateY(100px); }
+    .slide-in-right { transform: translateX(100px); }
+    .show { opacity: 1 !important; transform: translate(0,0) !important; transition: all 0.8s ease; }
+
+    /* Slogan */
+    .about-slogan { text-align: center; padding: 40px 20px; font-size: 1.5em; font-weight: 600; color: #0D3B66; }
+
+    /* Footer */
+    footer { background-color: #0D3B66; color: #fff; text-align: center; padding: 30px 20px; margin-top: 50px; font-size: 0.9em; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul { display: none; flex-direction: column; gap: 15px; background-color: #fff; position: absolute; top: 70px; right: 20px; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+      nav ul.show { display: flex; }
+      .hamburger { display: flex; }
+      .about-hero h1 { font-size: 2em; }
+      .about-hero p { font-size: 1em; }
+    }
+    @media (max-width: 480px) {
+      header img { height: 45px; }
+      .about-hero h1 { font-size: 1.8em; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <img src="img/Logo.jpg" alt="Perfectus Web & Design">
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="about.html" class="active">À propos</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="about-hero">
+    <h1>À propos de nous</h1>
+    <p>Chez Perfectus Web & Design, nous croyons que chaque projet mérite une approche unique. Nous combinons design créatif, expertise technique et stratégie digitale pour offrir des solutions sur mesure. Notre engagement : transformer vos idées en expériences web mémorables et performantes.</p>
+  </section>
+
+  <!-- Détails -->
+  <section class="about-details">
+    <div class="detail slide-in-left">
+      <i class="fas fa-users"></i>
+      <h2>Qui sommes-nous ?</h2>
+      <p>Nous sommes une équipe passionnée de designers, développeurs et stratèges digitaux. Notre objectif est de créer des expériences web esthétiques et performantes, parfaitement adaptées à vos besoins.</p>
+    </div>
+    <div class="detail slide-in-bottom">
+      <i class="fas fa-bullseye"></i>
+      <h2>Notre Mission</h2>
+      <p>Fournir des solutions digitales complètes et innovantes, permettant à nos clients de se démarquer dans un univers numérique compétitif.</p>
+    </div>
+    <div class="detail slide-in-right">
+      <i class="fas fa-lightbulb"></i>
+      <h2>Notre Vision</h2>
+      <p>Être le partenaire privilégié des entreprises souhaitant allier innovation et design, en offrant des expériences web intuitives et performantes.</p>
+    </div>
+    <div class="detail slide-in-left">
+      <i class="fas fa-handshake"></i>
+      <h2>Nos Valeurs</h2>
+      <p>Professionnalisme, créativité, transparence et collaboration. Nous croyons qu’une communication claire et une approche centrée sur le client sont essentielles.</p>
+    </div>
+    <div class="detail slide-in-bottom">
+      <i class="fas fa-rocket"></i>
+      <h2>Notre Objectif</h2>
+      <p>Accompagner nos clients vers la réussite digitale, en leur offrant visibilité, engagement et résultats mesurables. Chaque projet devient une réussite commerciale et esthétique.</p>
+    </div>
+  </section>
+
+  <!-- Slogan -->
+  <div class="about-slogan">
+    "Votre succès digital est notre priorité. Ensemble, donnons vie à vos idées."
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Perfectus Web & Design. Tous droits réservés.</p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('show');
+      hamburger.classList.toggle('active');
+    });
+
+    // Animation au scroll
+    const details = document.querySelectorAll('.detail');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+    details.forEach(detail => { observer.observe(detail); });
+  </script>
+</body>
+</html>
